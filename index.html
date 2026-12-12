@@ -59,7 +59,6 @@
       color: var(--text-sub);
     }
 
-    /* 家長登入後頂部 3 大分類按鈕 */
     .parent-nav {
       display: flex;
       gap: 6px;
@@ -113,7 +112,6 @@
       font-weight: 500;
     }
 
-    /* 鎖定 16px 字體，徹底防止手機點擊輸入框時自動放大畫面 */
     input, select, textarea {
       width: 100%;
       padding: 12px 14px;
@@ -153,9 +151,8 @@
     .btn-soft { background: var(--primary-light); color: var(--text-main); }
     .btn-wa { background: #25D366; color: #fff; }
     .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 12px; width: auto; }
-    .btn-xs { padding: 4px 10px; font-size: 12px; border-radius: 10px; width: auto; }
+    .btn-xs { padding: 5px 10px; font-size: 12px; border-radius: 10px; width: auto; }
 
-    /* 膠囊切換 */
     .tab-group {
       display: flex;
       background: var(--primary-light);
@@ -182,7 +179,6 @@
       box-shadow: 0 2px 6px rgba(62, 54, 46, 0.06);
     }
 
-    /* 堂數大字卡 */
     .balance-box {
       background: linear-gradient(135deg, #F6EFE8 0%, #EFE5DA 100%);
       border-radius: 18px;
@@ -199,7 +195,6 @@
     }
     .balance-num.low { color: var(--accent); }
 
-    /* 標籤 */
     .badge {
       display: inline-block;
       padding: 3px 10px;
@@ -212,7 +207,6 @@
     .badge-brown { background: var(--primary-light); color: var(--primary); }
     .badge-gray { background: #EFECE8; color: var(--text-sub); }
 
-    /* 電子收據卡片 */
     .receipt-card {
       background: #FFFDFB;
       border: 1.5px dashed var(--primary);
@@ -233,7 +227,6 @@
       margin-bottom: 5px;
     }
 
-    /* 月曆樣式 */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -289,7 +282,6 @@
       white-space: nowrap;
     }
 
-    /* 老師後台學生卡片 */
     .student-item {
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
@@ -308,7 +300,6 @@
       margin-top: 12px;
     }
 
-    /* 加減堂數步進器 */
     .stepper {
       display: flex;
       align-items: center;
@@ -350,7 +341,6 @@
       cursor: pointer;
     }
 
-    /* 底部彈出視窗 Bottom Sheet */
     .modal {
       display: none;
       position: fixed;
@@ -392,7 +382,6 @@
       align-items: center;
     }
 
-    /* 最底部右下角暗位老師入口 */
     .subtle-footer {
       text-align: right;
       padding: 24px 4px 10px;
@@ -416,10 +405,8 @@
       <header>
         <div class="brand-tag">Private Music Studio</div>
         <h1 id="headerStudioName">音樂工作室</h1>
-        <!-- 登入版面只顯示簡短地址 -->
-        <div class="short-loc-bar" id="headerShortLoc">載入中...</div>
+        <div class="short-loc-bar" id="headerShortLoc"></div>
 
-        <!-- 家長登入後先顯示嘅 3 大分類按鈕 -->
         <div class="parent-nav hidden" id="parentTopNav">
           <button class="parent-nav-btn active" id="pNavProgress" onclick="switchParentTab('progress')">課堂進度查詢</button>
           <button class="parent-nav-btn" id="pNavMakeup" onclick="switchParentTab('makeup')">補堂預約</button>
@@ -438,13 +425,12 @@
           <input type="tel" id="loginPhone" placeholder="請輸入電話號碼">
           <label>6 位密碼（細階英文及數字）</label>
           <input type="password" id="loginPwd" placeholder="請輸入 6 位密碼" autocapitalize="none">
-          <button class="btn btn-primary" id="btnParentLogin" onclick="handleParentLogin()">登入查閱</button>
+          <button class="btn btn-primary" id="btnParentLogin" onclick="handleParentLogin(false)">登入查閱</button>
         </div>
       </div>
 
       <!-- ==================== 2. 家長／學生專屬畫面 ==================== -->
       <div id="parentView" class="hidden">
-        <!-- 頂部學生資料列 -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:0 4px;">
           <div>
             <span class="badge badge-ok" id="pStudentStatus">現讀生</span>
@@ -471,7 +457,6 @@
             </div>
           </div>
 
-          <!-- 課堂評語與堂數明細（預設顯示最新 2 項，其餘箭嘴收起） -->
           <div class="card">
             <div class="section-title">📝 課堂評語與堂數明細</div>
             <div id="pRecordsLatest"></div>
@@ -479,7 +464,6 @@
             <button class="btn btn-soft btn-sm hidden" id="btnToggleRecords" style="width:100%; margin-top:10px;" onclick="toggleMoreRecords()">展開更早紀錄 ▼</button>
           </div>
 
-          <!-- 可收合：工作室詳細地址與上堂守則 -->
           <div class="card">
             <div class="section-title" style="margin-bottom:0; cursor:pointer;" onclick="toggleSection('pRulesBody', 'pRulesArrow')">
               <span>📌 工作室地址及上堂守則</span>
@@ -491,7 +475,7 @@
           </div>
         </div>
 
-        <!-- 分頁 2：補堂預約（月曆揀日子） -->
+        <!-- 分頁 2：補堂預約 -->
         <div id="pTabMakeup" class="hidden">
           <div class="card">
             <div class="section-title">📅 選擇預約補堂日子</div>
@@ -558,7 +542,6 @@
             <button class="btn btn-primary btn-sm" style="white-space:nowrap; height:46px;" onclick="openAddStudentModal()">+ 新增新生</button>
           </div>
 
-          <!-- 獨立狀態分類掣（分開現讀生、暫停生、畢業生） -->
           <div class="tab-group" style="margin-bottom:12px;">
             <button class="tab-btn active" id="filterActiveBtn" onclick="setStudentFilter('現讀生')">現讀生</button>
             <button class="tab-btn" id="filterPausedBtn" onclick="setStudentFilter('暫停生')">暫停生</button>
@@ -582,7 +565,6 @@
             <div class="cal-grid" id="tCalendarGrid"></div>
           </div>
 
-          <!-- 當日學生時間表 -->
           <div class="card" id="tDayScheduleCard">
             <div class="section-title">
               <span id="tSelectedDateTitle">選擇日期查看時間表</span>
@@ -624,7 +606,7 @@
 
           <div class="card">
             <div class="section-title">⏰ 標準課堂／補堂開放時段</div>
-            <p class="text-sub" style="margin-top:0;">用轉動選單設定開放時段，格式整齊統一：</p>
+            <p class="text-sub" style="margin-top:0;">加入時段會即時儲存，唔會影響上面已填寫嘅資料：</p>
             <div class="inline-row" style="margin-bottom:10px;">
               <select id="slotWeekdaySel" style="margin-bottom:0;">
                 <option value="星期一">星期一</option>
@@ -638,7 +620,7 @@
               <select id="slotTimeSel" style="margin-bottom:0;"></select>
               <select id="slotLocSel" style="margin-bottom:0;"></select>
             </div>
-            <button class="btn btn-soft btn-sm" style="width:100%; margin-bottom:12px;" onclick="handleAddClassSlot()">+ 加入此開放時段</button>
+            <button class="btn btn-soft btn-sm" id="btnAddSlot" style="width:100%; margin-bottom:12px;" onclick="handleAddClassSlot()">+ 加入此開放時段</button>
             <div id="tSlotList"></div>
           </div>
 
@@ -686,7 +668,6 @@
       </div>
     </div>
 
-    <!-- 暗位老師入口（最底部右下角） -->
     <div class="subtle-footer" id="subtleAdminFooter">
       <span class="subtle-admin-link" onclick="openTeacherLoginModal()">老師後台</span>
     </div>
@@ -694,7 +675,6 @@
 
   <!-- ==================== 彈出視窗區 ==================== -->
 
-  <!-- 1. 老師密碼登入視窗 -->
   <div class="modal" id="teacherLoginModal">
     <div class="modal-box">
       <h3 style="margin-top:0;">👩‍🏫 老師管理登入</h3>
@@ -705,7 +685,6 @@
     </div>
   </div>
 
-  <!-- 2. 家長剩餘 1 堂提醒彈窗 -->
   <div class="modal" id="lowBalanceModal">
     <div class="modal-box text-center">
       <div style="font-size:36px; margin-bottom:8px;">🎹</div>
@@ -716,7 +695,6 @@
     </div>
   </div>
 
-  <!-- 3. 老師點名扣堂彈窗（無貼紙功能） -->
   <div class="modal" id="deductModal">
     <div class="modal-box">
       <h3 style="margin-top:0;">✅ 點名扣堂：<span id="dStudentName"></span></h3>
@@ -734,7 +712,6 @@
     </div>
   </div>
 
-  <!-- 4. 老師收費加堂彈窗 -->
   <div class="modal" id="addLessonsModal">
     <div class="modal-box text-center">
       <h3 style="margin-top:0;">➕ 收費加堂：<span id="aStudentName"></span></h3>
@@ -751,7 +728,6 @@
     </div>
   </div>
 
-  <!-- 5. 新增／編輯學生彈窗 -->
   <div class="modal" id="studentFormModal">
     <div class="modal-box">
       <h3 style="margin-top:0;" id="sfModalTitle">🌱 新增新生資料</h3>
@@ -795,18 +771,16 @@
     </div>
   </div>
 
-  <!-- 6. 新生歡迎訊息一鍵複製彈窗 -->
   <div class="modal" id="welcomeMsgModal">
     <div class="modal-box">
       <h3 style="margin-top:0;">🎉 已成功新增學生！</h3>
       <p class="text-sub">請複製以下禮貌歡迎訊息，透過 WhatsApp 發送俾家長：</p>
       <textarea id="welcomeMsgText" rows="9" readonly style="background:var(--primary-light); line-height:1.6;"></textarea>
-      <button class="btn btn-primary" onclick="copyTextValue('welcomeMsgText')">📋 一鍵複製歡迎訊息</button>
+      <button class="btn btn-primary" onclick="copyFromTextarea('welcomeMsgText')">📋 一鍵複製歡迎訊息</button>
       <button class="btn btn-soft" style="margin-top:8px;" onclick="closeModal('welcomeMsgModal')">完成</button>
     </div>
   </div>
 
-  <!-- 7. 老師登記單次補堂視窗 -->
   <div class="modal" id="addMakeupEventModal">
     <div class="modal-box">
       <h3 style="margin-top:0;">➕ 登記單次補堂（<span id="meDateDisplay"></span>）</h3>
@@ -822,9 +796,9 @@
   </div>
 
   <script>
-    // ★★★ 請喺下面貼上你嘅 Supabase Project URL（https://xxxx.supabase.co）★★★
+    // ★★★ 請將下面 SUPABASE_KEY 換返你頭先成功連線嗰條 eyJ 開頭嘅 legacy anon 金鑰 ★★★
     const SUPABASE_URL = 'https://yvnxdmmbtznsyhxzwpzx.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2bnhkbW1idHpuc3loeHp3cHp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjc5MzMsImV4cCI6MjExMjYwMzkzM30.FDO38H1-u0G37mHvoKnu1zXFVmrfidUAaX56HEzJ_J0';
+    const SUPABASE_KEY = 'sb_publishable_OVHSr8ELVXuK9ICr6GjNGw_-blCsB5R';
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -837,12 +811,10 @@
     let currentStudent = null;
     let studentRecords = [];
 
-    // 家長月曆狀態
     let pCalYear = new Date().getFullYear();
     let pCalMonth = new Date().getMonth();
     let pSelectedDate = '';
 
-    // 老師狀態
     let teacherPin = '';
     let allStudents = [];
     let currentStatusFilter = '現讀生';
@@ -854,7 +826,6 @@
     let editingStudentId = null;
     let addLessonQty = 4;
 
-    // 暫存設定編輯器資料
     let editLocations = [];
     let editWeeklyMap = {};
     let editPackages = [];
@@ -864,7 +835,6 @@
       initTimeDropdowns();
       await loadBaseData();
 
-      // 檢查係咪已經自動記住家長登入
       const savedPhone = localStorage.getItem('music_parent_phone');
       const savedPwd = localStorage.getItem('music_parent_pwd');
       if (savedPhone && savedPwd) {
@@ -968,16 +938,53 @@
       arrow.innerText = isHidden ? '展開 ▼' : '收起 ▲';
     }
 
-    function copyPlainText(text) {
-      navigator.clipboard.writeText(text);
-      alert('已複製：' + text);
+    // 兼容所有手機瀏覽器（包括 iPhone Safari）嘅通用一鍵複製函數
+    function fallbackCopyText(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.top = '0';
+      temp.style.left = '-9999px';
+      temp.style.fontSize = '16px';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, 99999);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      return ok;
     }
 
-    function copyTextValue(id) {
+    function copyPlainText(text) {
+      if (!text) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => alert('已成功複製：' + text))
+          .catch(() => {
+            fallbackCopyText(text);
+            alert('已成功複製：' + text);
+          });
+      } else {
+        fallbackCopyText(text);
+        alert('已成功複製：' + text);
+      }
+    }
+
+    function copyFromTextarea(id) {
       const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.value;
+      el.focus();
       el.select();
-      navigator.clipboard.writeText(el.value);
-      alert('已複製訊息內容！');
+      el.setSelectionRange(0, 99999);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (!ok && navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      alert('已成功複製歡迎訊息！可以直接貼上 WhatsApp 發送俾家長。');
     }
 
     function formatWhatsAppPhone(raw) {
@@ -1009,7 +1016,12 @@
       btn.innerText = '登入查閱';
       btn.disabled = false;
 
-      if (error || !stuData || stuData.length === 0) {
+      if (error) {
+        if (!isAuto) alert('讀取資料失敗：' + error.message);
+        return;
+      }
+
+      if (!stuData || stuData.length === 0) {
         localStorage.removeItem('music_parent_phone');
         localStorage.removeItem('music_parent_pwd');
         if (!isAuto) alert('電話號碼或 6 位密碼不正確，請再試一次。');
@@ -1071,13 +1083,11 @@
       balEl.classList.toggle('low', currentStudent.balance <= 1);
       document.getElementById('pLowBalanceHint').classList.toggle('hidden', currentStudent.balance !== 1);
 
-      // 最新本週練習
       const latestPractice = studentRecords.find(r => r.practice && r.practice.trim() !== '');
       document.getElementById('pLatestPractice').innerText = latestPractice
         ? `${latestPractice.practice}（${latestPractice.record_time.split(' ')[0]} 更新）`
         : '暫未有本週練習紀錄';
 
-      // 課堂評語與堂數明細（最新 2 項，其餘收起；「餘下 X 堂」放下一行）
       const renderRecItem = (r) => `
         <div style="padding:12px 0; border-bottom:1px solid var(--border-soft);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1108,7 +1118,6 @@
         moreBtn.classList.add('hidden');
       }
 
-      // 工作室地址與守則
       const locs = parseLocations();
       const addrHtml = locs.map(l => `<p><b>📍 ${l.name}地址：</b>${l.address}</p>`).join('');
       document.getElementById('pStudioRules').innerHTML = `
@@ -1119,27 +1128,28 @@
         <p style="margin-bottom:0;"><b>⛈️ 天氣安排：</b>${settingsMap.rule_weather || ''}</p>
       `;
 
-      // 繳費資料（附一鍵複製）
+      const paymeVal = settingsMap.payme || '';
       const fpsVal = settingsMap.fps || '';
       const bankVal = settingsMap.bank || '';
       document.getElementById('pPaymentDetails').innerHTML = `
         <p><b>核對收款人名稱：</b>${settingsMap.payee_name || '請向老師查詢'}</p>
-        <p><b>PayMe：</b>${settingsMap.payme || '未提供'}</p>
+        <div class="inline-row" style="justify-content:space-between; margin:6px 0;">
+          <span style="word-break:break-all;"><b>PayMe：</b>${paymeVal || '未提供'}</span>
+          ${paymeVal ? `<button class="btn btn-soft btn-xs" style="flex-shrink:0;" onclick="copyPlainText('${paymeVal.replace(/'/g, "\\'")}')">複製</button>` : ''}
+        </div>
         <div class="inline-row" style="justify-content:space-between; margin:6px 0;">
           <span><b>FPS 轉數快：</b>${fpsVal || '未提供'}</span>
-          ${fpsVal ? `<button class="btn btn-soft btn-xs" onclick="copyPlainText('${fpsVal}')">複製</button>` : ''}
+          ${fpsVal ? `<button class="btn btn-soft btn-xs" style="flex-shrink:0;" onclick="copyPlainText('${fpsVal.replace(/'/g, "\\'")}')">複製</button>` : ''}
         </div>
         <div class="inline-row" style="justify-content:space-between; margin-top:6px;">
           <span><b>銀行過數：</b>${bankVal || '未提供'}</span>
-          ${bankVal ? `<button class="btn btn-soft btn-xs" onclick="copyPlainText('${bankVal}')">複製</button>` : ''}
+          ${bankVal ? `<button class="btn btn-soft btn-xs" style="flex-shrink:0;" onclick="copyPlainText('${bankVal.replace(/'/g, "\\'")}')">複製</button>` : ''}
         </div>
       `;
 
-      // 續期套餐下拉選單
       const pkgs = (settingsMap.packages || '4堂恆常套票').split('||').map(p => p.trim()).filter(Boolean);
       document.getElementById('pPackageSelect').innerHTML = pkgs.map(p => `<option value="${p}">${p}</option>`).join('');
 
-      // 電子收據（最多最近 5 次，可收合）
       const topups = studentRecords.filter(r => r.type === '加堂').slice(0, 5);
       const recListEl = document.getElementById('pReceiptsList');
       if (topups.length > 0) {
@@ -1161,10 +1171,8 @@
         recListEl.innerHTML = '<p class="text-sub" style="margin-top:10px;">暫未有繳費加堂收據紀錄</p>';
       }
 
-      // 渲染家長補堂月曆
       renderParentCalendar();
 
-      // 只有剩餘 1 堂先彈出提醒
       if (currentStudent.balance === 1) {
         document.getElementById('lowModalDesc').innerText = `${currentStudent.name} 嘅課堂僅餘最後 1 堂啦！歡迎隨時安排繳費續期，過數後可於「電子收據」頁面一鍵通知老師。`;
         document.getElementById('lowBalanceModal').style.display = 'flex';
@@ -1183,7 +1191,6 @@
       switchParentTab('receipt');
     }
 
-    // 家長補堂月曆邏輯
     function changeParentMonth(delta) {
       pCalMonth += delta;
       if (pCalMonth < 0) { pCalMonth = 11; pCalYear--; }
@@ -1237,7 +1244,6 @@
       box.classList.remove('hidden');
       document.getElementById('pSelectedDateTitle').innerText = `已選補堂日子：${dateStr}（${weekdayName}）${locName ? '・' + locName : ''}`;
 
-      // 篩選該星期開放嘅課堂時段
       let matchingSlots = classSlots.filter(s => s.weekday === weekdayName);
       if (matchingSlots.length === 0) matchingSlots = classSlots;
 
@@ -1300,7 +1306,10 @@
 
     async function refreshTeacherData() {
       await loadBaseData();
-      const { data: stuList } = await sb.from('students').select('*').order('created_at', { ascending: true });
+      const { data: stuList, error } = await sb.from('students').select('*').order('created_at', { ascending: true });
+      if (error) {
+        alert('讀取學生資料失敗（請確認已執行 Supabase 權限 SQL）：' + error.message);
+      }
       allStudents = stuList || [];
       renderTeacherStudents();
       renderTeacherCalendar();
@@ -1317,7 +1326,6 @@
       document.getElementById('tPanelSettings').classList.toggle('hidden', tab !== 'settings');
     }
 
-    // 獨立狀態篩選（現讀生 / 暫停生 / 畢業生）
     function setStudentFilter(status) {
       currentStatusFilter = status;
       document.getElementById('filterActiveBtn').classList.toggle('active', status === '現讀生');
@@ -1393,7 +1401,8 @@
     }
 
     async function quickUpdateStatus(studentId, newStatus) {
-      await sb.from('students').update({ status: newStatus }).eq('id', studentId);
+      const { error } = await sb.from('students').update({ status: newStatus }).eq('id', studentId);
+      if (error) { alert('更改狀態失敗：' + error.message); return; }
       await refreshTeacherData();
     }
 
@@ -1408,7 +1417,7 @@
 
       const tags = (settingsMap.quick_tags || '').split('||').map(t => t.trim()).filter(Boolean);
       document.getElementById('dQuickTagsContainer').innerHTML = tags.map(t =>
-        `<span class="select-chip" onclick="appendQuickComment('${t}')">+ ${t}</span>`
+        `<span class="select-chip" onclick="appendQuickComment('${t.replace(/'/g, "\\'")}')">+ ${t}</span>`
       ).join('');
 
       document.getElementById('deductModal').style.display = 'flex';
@@ -1432,7 +1441,14 @@
       const nowStr = formatDateTimeStr(new Date());
       const receiptNo = 'L' + Date.now().toString().slice(-8);
 
-      await sb.from('students').update({ balance: newBal }).eq('id', stu.id);
+      const { error: uErr } = await sb.from('students').update({ balance: newBal }).eq('id', stu.id);
+      if (uErr) {
+        btn.innerText = '確認扣減 1 堂';
+        btn.disabled = false;
+        alert('扣堂失敗：' + uErr.message);
+        return;
+      }
+
       await sb.from('records').insert([{
         receipt_no: receiptNo,
         record_time: nowStr,
@@ -1481,7 +1497,14 @@
       const nowStr = formatDateTimeStr(now);
       const receiptNo = 'REC-' + todayStr.replace(/-/g, '') + '-' + String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
 
-      await sb.from('students').update({ balance: newBal, last_topup: todayStr }).eq('id', stu.id);
+      const { error: uErr } = await sb.from('students').update({ balance: newBal, last_topup: todayStr }).eq('id', stu.id);
+      if (uErr) {
+        btn.innerText = '確認增加堂數';
+        btn.disabled = false;
+        alert('加堂失敗：' + uErr.message);
+        return;
+      }
+
       await sb.from('records').insert([{
         receipt_no: receiptNo,
         record_time: nowStr,
@@ -1503,15 +1526,15 @@
 
     // 新增／編輯學生
     function populateLocationSelects() {
-      const locs = parseLocations();
+      const sourceLocs = editLocations.length > 0 ? editLocations.filter(l => l.name) : parseLocations();
       const locOpts = `<option value="">地點</option>` +
-        locs.map(l => `<option value="${l.name}">${l.name}</option>`).join('') +
+        sourceLocs.map(l => `<option value="${l.name}">${l.name}</option>`).join('') +
         `<option value="上門教學">🏠 上門教學</option>`;
 
       document.getElementById('sfSlot1Loc').innerHTML = locOpts;
       document.getElementById('sfSlot2Loc').innerHTML = locOpts;
 
-      const simpleLocOpts = locs.map(l => `<option value="${l.name}">${l.name}</option>`).join('') +
+      const simpleLocOpts = sourceLocs.map(l => `<option value="${l.name}">${l.name}</option>`).join('') +
         `<option value="上門教學">🏠 上門教學</option>`;
       document.getElementById('slotLocSel').innerHTML = simpleLocOpts;
       document.getElementById('meLocSel').innerHTML = simpleLocOpts;
@@ -1598,28 +1621,35 @@
       btn.disabled = true;
 
       if (editingStudentId) {
-        await sb.from('students').update({
+        const { error } = await sb.from('students').update({
           name, phone, password, slot1, slot2, home_address: homeAddress, goal
         }).eq('id', editingStudentId);
 
         btn.innerText = '儲存資料';
         btn.disabled = false;
+        if (error) { alert('更新學生資料失敗：' + error.message); return; }
         closeModal('studentFormModal');
         await refreshTeacherData();
         return;
       }
 
-      // 新增新生
       const initLessons = Number(document.getElementById('sfLessons').value || 0);
       const now = new Date();
       const todayStr = initLessons > 0 ? formatDateStr(now) : '';
 
-      const { data: inserted } = await sb.from('students').insert([{
+      const { data: inserted, error: insErr } = await sb.from('students').insert([{
         name, phone, password, balance: initLessons, status: '現讀生',
         slot1, slot2, home_address: homeAddress, goal, last_topup: todayStr
       }]).select();
 
-      if (inserted && inserted[0] && initLessons > 0) {
+      if (insErr || !inserted || inserted.length === 0) {
+        btn.innerText = '儲存資料';
+        btn.disabled = false;
+        alert('新增學生失敗：' + (insErr ? insErr.message : '無法寫入資料庫'));
+        return;
+      }
+
+      if (initLessons > 0) {
         const receiptNo = 'REC-' + todayStr.replace(/-/g, '') + '-' + String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
         await sb.from('records').insert([{
           receipt_no: receiptNo,
@@ -1639,7 +1669,6 @@
       closeModal('studentFormModal');
       await refreshTeacherData();
 
-      // 生成禮貌歡迎訊息
       const studio = settingsMap.studio_name || '本音樂工作室';
       const locs = parseLocations();
       const addrLines = locs.map(l => `・${l.name}：${l.address}`).join('\n') || '請向老師查詢';
@@ -1684,7 +1713,6 @@ ${addrLines}
       if (holidayEv) return { isHoliday: true, items: [] };
 
       const items = [];
-      // 1. 現讀生固定上堂時間
       allStudents.filter(s => s.status === '現讀生').forEach(s => {
         [s.slot1, s.slot2].forEach(slot => {
           if (!slot) return;
@@ -1702,7 +1730,6 @@ ${addrLines}
         });
       });
 
-      // 2. 該日單次補堂
       specialEvents.filter(e => e.event_date === dateStr && e.event_type === '補堂').forEach(ev => {
         const stu = allStudents.find(s => s.id === ev.student_id);
         items.push({
@@ -1781,7 +1808,6 @@ ${addrLines}
         return;
       }
 
-      // 按時間統計人數並列出學生
       const timeCounts = {};
       dayInfo.items.forEach(it => { timeCounts[it.time] = (timeCounts[it.time] || 0) + 1; });
 
@@ -1815,13 +1841,15 @@ ${addrLines}
     async function toggleDayHoliday() {
       const existing = specialEvents.find(e => e.event_date === tSelectedDate && e.event_type === '放假');
       if (existing) {
-        await sb.from('special_events').delete().eq('id', existing.id);
+        const { error } = await sb.from('special_events').delete().eq('id', existing.id);
+        if (error) { alert('取消放假失敗：' + error.message); return; }
       } else {
-        await sb.from('special_events').insert([{
+        const { error } = await sb.from('special_events').insert([{
           event_date: tSelectedDate,
           event_type: '放假',
           note: '老師休息日'
         }]);
+        if (error) { alert('設定放假失敗：' + error.message); return; }
       }
       await refreshTeacherData();
     }
@@ -1840,7 +1868,7 @@ ${addrLines}
       const loc = document.getElementById('meLocSel').value;
       const stu = allStudents.find(s => s.id === stuId);
 
-      await sb.from('special_events').insert([{
+      const { error } = await sb.from('special_events').insert([{
         event_date: tSelectedDate,
         event_type: '補堂',
         event_time: time,
@@ -1849,16 +1877,18 @@ ${addrLines}
         note: stu ? stu.name : ''
       }]);
 
+      if (error) { alert('登記補堂失敗：' + error.message); return; }
       closeModal('addMakeupEventModal');
       await refreshTeacherData();
     }
 
     async function deleteSpecialEvent(evId) {
-      await sb.from('special_events').delete().eq('id', evId);
+      const { error } = await sb.from('special_events').delete().eq('id', evId);
+      if (error) { alert('刪除失敗：' + error.message); return; }
       await refreshTeacherData();
     }
 
-    // ==================== 工作室設定（多地址、轉動時段、套餐） ====================
+    // ==================== 工作室設定（獨立更新時段，唔洗走未儲存資料） ====================
     function fillSettingsForm() {
       document.getElementById('setStudioName').value = settingsMap.studio_name || '';
       document.getElementById('setTeacherPin').value = teacherPin;
@@ -1897,8 +1927,8 @@ ${addrLines}
             <strong>工作室 ${idx + 1}</strong>
             ${idx > 0 ? `<button class="btn btn-soft btn-xs" style="color:var(--accent);" onclick="removeLocationSlot(${idx})">移除</button>` : ''}
           </div>
-          <input type="text" placeholder="地區簡稱（例如：觀塘）" value="${loc.name}" onchange="editLocations[${idx}].name = this.value.trim(); renderWeeklyLocEditor();">
-          <input type="text" placeholder="詳細地址" value="${loc.address}" style="margin-bottom:0;" onchange="editLocations[${idx}].address = this.value.trim();">
+          <input type="text" placeholder="地區簡稱（例如：觀塘）" value="${loc.name}" oninput="editLocations[${idx}].name = this.value.trim(); renderWeeklyLocEditor(); populateLocationSelects();">
+          <input type="text" placeholder="詳細地址" value="${loc.address}" style="margin-bottom:0;" oninput="editLocations[${idx}].address = this.value.trim();">
         </div>
       `).join('');
     }
@@ -1913,6 +1943,7 @@ ${addrLines}
       editLocations.splice(idx, 1);
       renderLocationsEditor();
       renderWeeklyLocEditor();
+      populateLocationSelects();
     }
 
     function renderWeeklyLocEditor() {
@@ -1928,14 +1959,30 @@ ${addrLines}
       `).join('');
     }
 
+    // 只更新時段列表，絕對唔會洗走上面未儲存嘅設定資料
     async function handleAddClassSlot() {
       const weekday = document.getElementById('slotWeekdaySel').value;
       const slotTime = document.getElementById('slotTimeSel').value;
       const location = document.getElementById('slotLocSel').value;
-      if (!location) { alert('請先設定並儲存工作室地址！'); return; }
+      if (!location) { alert('請先喺上面輸入工作室地區簡稱！'); return; }
 
-      await sb.from('class_slots').insert([{ weekday, slot_time: slotTime, location }]);
-      await refreshTeacherData();
+      const btn = document.getElementById('btnAddSlot');
+      btn.innerText = '加入中...';
+      btn.disabled = true;
+
+      const { error } = await sb.from('class_slots').insert([{ weekday, slot_time: slotTime, location }]);
+
+      btn.innerText = '+ 加入此開放時段';
+      btn.disabled = false;
+
+      if (error) {
+        alert('加入時段失敗：' + error.message);
+        return;
+      }
+
+      const { data: latestSlots } = await sb.from('class_slots').select('*');
+      classSlots = latestSlots || [];
+      renderTeacherSlotsList();
     }
 
     function renderTeacherSlotsList() {
@@ -1953,14 +2000,18 @@ ${addrLines}
     }
 
     async function deleteClassSlot(id) {
-      await sb.from('class_slots').delete().eq('id', id);
-      await refreshTeacherData();
+      const { error } = await sb.from('class_slots').delete().eq('id', id);
+      if (error) { alert('刪除時段失敗：' + error.message); return; }
+
+      const { data: latestSlots } = await sb.from('class_slots').select('*');
+      classSlots = latestSlots || [];
+      renderTeacherSlotsList();
     }
 
     function renderPackagesEditor() {
       document.getElementById('packagesEditor').innerHTML = editPackages.map((pkg, idx) => `
         <div class="inline-row" style="margin-bottom:8px;">
-          <input type="text" value="${pkg}" style="margin-bottom:0;" onchange="editPackages[${idx}] = this.value.trim()">
+          <input type="text" value="${pkg}" style="margin-bottom:0;" oninput="editPackages[${idx}] = this.value.trim()">
           <button class="btn btn-soft btn-xs" style="color:var(--accent);" onclick="editPackages.splice(${idx}, 1); renderPackagesEditor();">刪除</button>
         </div>
       `).join('');
@@ -1977,7 +2028,7 @@ ${addrLines}
     function renderQuickTagsEditor() {
       document.getElementById('quickTagsEditor').innerHTML = editQuickTags.map((tag, idx) => `
         <div class="inline-row" style="margin-bottom:8px;">
-          <input type="text" value="${tag}" style="margin-bottom:0;" onchange="editQuickTags[${idx}] = this.value.trim()">
+          <input type="text" value="${tag}" style="margin-bottom:0;" oninput="editQuickTags[${idx}] = this.value.trim()">
           <button class="btn btn-soft btn-xs" style="color:var(--accent);" onclick="editQuickTags.splice(${idx}, 1); renderQuickTagsEditor();">刪除</button>
         </div>
       `).join('');
@@ -1998,8 +2049,14 @@ ${addrLines}
 
       const newPin = document.getElementById('setTeacherPin').value.trim();
       if (newPin && newPin !== teacherPin) {
-        const { data: pinOk } = await sb.rpc('update_teacher_pin', { old_pin: teacherPin, new_pin: newPin });
-        if (pinOk) teacherPin = newPin;
+        const { data: pinOk, error: pinErr } = await sb.rpc('update_teacher_pin', { old_pin: teacherPin, new_pin: newPin });
+        if (pinErr || !pinOk) {
+          btn.innerText = '💾 儲存所有工作室設定';
+          btn.disabled = false;
+          alert('更新老師密碼失敗：' + (pinErr ? pinErr.message : '舊密碼驗證不符'));
+          return;
+        }
+        teacherPin = newPin;
       }
 
       const locStr = editLocations
@@ -2029,12 +2086,18 @@ ${addrLines}
         { key: 'quick_tags', value: editQuickTags.filter(Boolean).join('||') }
       ];
 
-      await sb.from('settings').upsert(updates);
+      const { error } = await sb.from('settings').upsert(updates, { onConflict: 'key' });
 
       btn.innerText = '💾 儲存所有工作室設定';
       btn.disabled = false;
+
+      if (error) {
+        alert('儲存設定失敗：' + error.message);
+        return;
+      }
+
       await refreshTeacherData();
-      alert('所有工作室設定已儲存並即時同步！');
+      alert('所有工作室設定已成功儲存並即時同步！');
     }
   </script>
 </body>
